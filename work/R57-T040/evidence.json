@@ -1,0 +1,88 @@
+{
+  "baseline": {
+    "behavior": "The starter page is a static nested-color demo with no links or keyboard-focusable controls.",
+    "source": "25 - Event Capture, Propagation, Bubbling and Once/index-START.html before this change"
+  },
+  "inputs": {
+    "viewportWidths": [
+      320,
+      1280
+    ],
+    "keyboard": [
+      "Tab",
+      "Enter"
+    ]
+  },
+  "expected": {
+    "tabFocusesVisibleSkipLink": true,
+    "enterMovesFocusToDemo": true,
+    "positiveTabindexCount": 0,
+    "nestedDemoColorsPreserved": true
+  },
+  "actual": [
+    {
+      "width": 320,
+      "focusStyle": {
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "rect": {
+          "x": 16,
+          "y": 16,
+          "width": 155.984375,
+          "height": 42
+        }
+      },
+      "skipLinkActivated": true,
+      "targetFocused": true,
+      "layout": {
+        "backgrounds": [
+          "rgb(216, 191, 216)",
+          "rgb(255, 228, 225)",
+          "rgb(255, 127, 80)"
+        ],
+        "nesting": [
+          true,
+          true
+        ],
+        "tabindexValues": [
+          -1
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "focusStyle": {
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "rect": {
+          "x": 16,
+          "y": 16,
+          "width": 155.984375,
+          "height": 42
+        }
+      },
+      "skipLinkActivated": true,
+      "targetFocused": true,
+      "layout": {
+        "backgrounds": [
+          "rgb(216, 191, 216)",
+          "rgb(255, 228, 225)",
+          "rgb(255, 127, 80)"
+        ],
+        "nesting": [
+          true,
+          true
+        ],
+        "tabindexValues": [
+          -1
+        ]
+      }
+    }
+  ],
+  "versions": {
+    "node": "v26.13.1",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6",
+    "platform": "darwin arm64"
+  }
+}

@@ -2,17 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Understanding JavaScript's Capture</title>
+  <title>Event Capture, Propagation, Bubbling and Once</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="https://fav.farm/🔥" />
 </head>
 <body class="bod">
 
-  <div class="one">
-    <div class="two">
-      <div class="three">
+  <a class="skip-link" href="#event-demo">Skip to event demo</a>
+  <main id="event-demo" tabindex="-1" aria-label="Event propagation demo">
+    <div class="one">
+      <div class="two">
+        <div class="three">
+        </div>
       </div>
     </div>
-  </div>
+  </main>
 
 <style>
   html {
@@ -38,6 +42,23 @@
 
   .three {
     background: coral;
+  }
+
+  .skip-link {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1;
+    padding: 0.75rem 1rem;
+    color: #111;
+    background: white;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    outline: 3px solid #111;
+    outline-offset: 3px;
+    transform: translateY(0);
   }
 </style>
 
