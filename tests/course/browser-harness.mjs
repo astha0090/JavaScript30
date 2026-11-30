@@ -71,18 +71,28 @@ export async function withBrowserTest(run) {
     const address = server.address();
     const baseUrl = `http://127.0.0.1:${address.port}`;
 
-    const openPage = async (path, contextOptions = {}) => {
+    const createTrackedPage = async (contextOptions) => {
       const context = await browser.newContext(contextOptions);
       contexts.push(context);
       const page = await context.newPage();
       page.on('pageerror', (error) => pageErrors.push(`${page.url()}: ${error.message}`));
+      return page;
+    };
 
+    const openPage = async (path, contextOptions = {}) => {
+      const page = await createTrackedPage(contextOptions);
       const response = await page.goto(new URL(path, baseUrl).href);
       assert.equal(response?.status(), 200, `Could not load ${path}`);
       return page;
     };
 
-    await run({ browser, baseUrl, openPage });
+    const openHtml = async (html, contextOptions = {}) => {
+      const page = await createTrackedPage(contextOptions);
+      await page.setContent(html);
+      return page;
+    };
+
+    await run({ browser, baseUrl, openPage, openHtml });
     assert.deepEqual(pageErrors, [], 'Unexpected uncaught page errors');
   } finally {
     const cleanupErrors = [];
